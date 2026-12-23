@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="nl" data-staat="laden">
+  <head>
+    <meta charset="utf-8" />
+    <title>Eikeljacht</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- "Zet op beginscherm": opent zonder adresbalk -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Eikeljacht" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#1a0f24" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="iconen/icoon-192.png" />
+    <link rel="apple-touch-icon" href="iconen/apple-touch-icon.png" />
+    <style>html,body{overscroll-behavior:none;color:#fff3dc;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;background:#1a0f24;height:100%;margin:0;font:600 18px/1.4 system-ui,sans-serif;overflow:hidden}#spel{touch-action:none;background:linear-gradient(#1a0f24 45%,#170b10);position:fixed;inset:0}#spel:after{content:"";pointer-events:none;background:radial-gradient(at 50% 46%,#0000 62%,#0d061280 100%);position:absolute;inset:0}.scherm{text-align:center;touch-action:pan-y;background:linear-gradient(#2a1638,#1a0f24 60%,#170b10);place-content:center;justify-items:center;gap:16px;padding:24px;display:none;position:fixed;inset:0}.scherm p{margin:0;font-size:22px}[data-staat=laden] #laden,[data-staat=overgang] #overgang,[data-staat=lijst] #lijst,[data-staat=fout] #fout{display:grid}#overgang{background:#1a0f24e0;gap:14px}#overgang h1,#lijst h1{color:#ffd23f;margin:0;font-size:min(40px,11vh);line-height:1.1}#overgang dl{text-align:left;grid-template-columns:auto auto;gap:4px 28px;margin:0;font-size:20px;display:grid}#overgang dd{text-align:right;font-variant-numeric:tabular-nums;margin:0}#overgang p:empty{display:none}.groot{color:#1a0f24;touch-action:manipulation;background:#f0912f;border:0;border-radius:28px;min-width:200px;min-height:56px;padding:0 28px;font:800 22px/1 system-ui,sans-serif}.groot:active{background:#ffd23f}#lijst{padding:max(12px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));background:#1a0f24d6;grid-template-columns:minmax(0,320px) minmax(300px,420px);align-content:center;align-items:center;gap:12px min(40px,4vw)}#lijst>div{gap:12px;width:100%;max-height:calc(100dvh - 24px);display:grid}#lijst .besten{touch-action:pan-y;overflow-y:auto}#lijst p{text-wrap:balance;font-size:17px}#lijst p:empty{display:none}#lijst label{grid-template-columns:auto 1fr;align-items:center;gap:12px;display:grid}#naam{box-sizing:border-box;min-width:0;height:48px;color:inherit;-webkit-user-select:text;user-select:text;background:#0e0714;border:2px solid #fff3dc73;border-radius:12px;padding:0 14px;font:600 20px/1 system-ui,sans-serif}#naam:focus{border-color:#ffd23f;outline:0}#lijst table{border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;width:100%;font-size:16px;line-height:1.2}#lijst th{color:#cdbcd8;padding:2px 6px;font-size:13px}#lijst td{white-space:nowrap;padding:4px 6px}#lijst tr>:first-child{width:1.6em}#lijst tr>:nth-child(2){text-align:left;text-overflow:ellipsis;width:100%;max-width:0;overflow:hidden}#lijst .mijn td{color:#1a0f24;background:#f0912f}#lijst .mijn td:first-child{border-radius:8px 0 0 8px}#lijst .mijn td:last-child{border-radius:0 8px 8px 0}.groot:focus-visible{outline-offset:3px;outline:3px solid #fff3dc}#balk{background:#0e0714;border-radius:7px;width:min(320px,60vw);height:14px;overflow:hidden}#vulling{transform-origin:0;background:#f0912f;border-radius:7px;height:100%;transition:transform .2s;transform:scaleX(.05)}#meting{top:calc(env(safe-area-inset-top) + 58px);left:calc(env(safe-area-inset-left) + 10px);font-variant-numeric:tabular-nums;white-space:pre-line;pointer-events:none;background:#0e0714bf;border-radius:8px;margin:0;padding:6px 12px;font-size:15px;position:fixed}.bediening,#stand,#geluidknop,#meetknop,#schuifknop{touch-action:none;-webkit-touch-callout:none;display:none;position:fixed}[data-staat=speelt] .bediening,[data-staat=speelt] #stand,[data-staat=speelt] #geluidknop,[data-staat=speelt][data-proef] #meetknop,[data-staat=speelt][data-proef] #schuifknop{display:flex}#stand{top:calc(env(safe-area-inset-top) + 8px);left:calc(env(safe-area-inset-left) + 10px);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;background:#0e071499;border-radius:20px;align-items:center;gap:10px;height:40px;padding:0 18px}#stand svg{width:20px;height:24px;margin-left:8px}#loopvlak{left:env(safe-area-inset-left);bottom:env(safe-area-inset-bottom);box-sizing:border-box;justify-content:space-evenly;align-items:flex-end;width:min(38vw,340px);height:40vh;padding-bottom:14px}#spring{right:env(safe-area-inset-right);bottom:env(safe-area-inset-bottom);justify-content:center;align-items:center;width:min(34vh,180px);height:min(34vh,180px)}.knop{pointer-events:none;background:#fff3dc29;border:3px solid #fff3dc99;border-radius:50%;place-content:center;width:min(22vh,120px);height:min(22vh,120px);font-size:min(9vh,44px);display:grid}[data-vast=links] .links,[data-vast=rechts] .rechts,[data-vast=spring] .knop{background:#f0912fbf}#geluidknop,#meetknop,#schuifknop{top:calc(env(safe-area-inset-top) + 8px);right:calc(env(safe-area-inset-right) + 8px);min-width:44px;height:44px;color:inherit;font:inherit;background:#0e071499;border:0;border-radius:8px;justify-content:center;align-items:center;padding:0 12px;font-size:15px}#meetknop{margin-right:56px}#schuifknop{margin-right:148px}#geluidknop svg{fill:none;stroke:currentColor;stroke-width:2.2px;stroke-linecap:round;stroke-linejoin:round;width:22px;height:22px}[aria-pressed=true] .uit,[aria-pressed=false] .aan{display:none}#schuifjes{top:calc(env(safe-area-inset-top) + 60px);box-sizing:border-box;font-variant-numeric:tabular-nums;touch-action:pan-y;background:#0e0714eb;border-radius:12px;width:min(520px,92vw);max-height:calc(100% - 76px);padding:10px 16px;font-size:15px;position:fixed;left:50%;overflow-y:auto;transform:translate(-50%)}#schuifjes:not([hidden]){gap:6px;display:grid}#schuifjes label{grid-template-columns:9em 1fr 3.5em;align-items:center;gap:10px;min-height:34px;display:grid}#schuifjes input{accent-color:#f0912f;width:100%}#schuifjes button{min-height:40px;font:inherit;justify-self:start}#melding{text-align:center;text-shadow:0 2px 6px #000,0 0 14px #000;pointer-events:none;margin:0;padding:0 24px;font-size:28px;line-height:1.2;position:fixed;top:20%;left:0;right:0}#telefoon{border:4px solid #f0912f;border-radius:12px;width:46px;height:84px;animation:2.4s ease-in-out infinite draai}@keyframes draai{0%,25%{transform:rotate(0)}60%,to{transform:rotate(-90deg)}}@media (orientation:portrait){html:not([data-staat=fout]) #draai{display:grid}}@media (prefers-reduced-motion:reduce){#telefoon{animation:none;transform:rotate(-90deg)}}</style>
+    <script>
+      // Gaat er iets mis voordat het spel loopt (ook als het spelbestand zelf niet laadt),
+      // dan een melding in plaats van een zwart scherm.
+      addEventListener(
+        'error',
+        () => {
+          const { dataset } = document.documentElement
+          if (dataset.staat === 'laden') dataset.staat = 'fout'
+        },
+        true,
+      )
+    </script>
+    <script type="module" crossorigin src="./assets/index-DdhALW_W.js"></script>
+  </head>
+  <body>
+    <div id="spel"></div>
+    <p id="meting" hidden></p>
+    <div id="loopvlak" class="bediening" aria-label="Lopen">
+      <span class="knop links">◀</span>
+      <span class="knop rechts">▶</span>
+    </div>
+    <div id="spring" class="bediening" aria-label="Springen"><span class="knop">▲</span></div>
+    <div id="stand">
+      <b></b>
+      <svg viewBox="0 0 20 24" aria-hidden="true">
+        <path d="M3 9c0 8 4 12 7 14 3-2 7-6 7-14z" fill="#e08a2c" />
+        <path d="M1 9c0-4 4-6 8-6V0h2v3c4 0 8 2 8 6z" fill="#a86a34" />
+      </svg>
+      <span></span>
+    </div>
+    <button id="geluidknop" type="button" aria-label="Geluid uitzetten" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9.5v5h4l5 4v-13l-5 4z" />
+        <path class="aan" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11" />
+        <path class="uit" d="M17 9.5l5 5M22 9.5l-5 5" />
+      </svg>
+    </button>
+    <button id="meetknop" type="button">Meting</button>
+    <button id="schuifknop" type="button" aria-label="Schuifjes">⚙</button>
+    <div id="schuifjes" hidden></div>
+    <p id="melding" role="status" hidden></p>
+    <div id="laden" class="scherm">
+      <p>Laden…</p>
+      <div id="balk"><div id="vulling"></div></div>
+    </div>
+    <div id="overgang" class="scherm">
+      <h1></h1>
+      <dl></dl>
+      <p></p>
+      <button id="verder" class="groot" type="button">Verder</button>
+    </div>
+    <div id="lijst" class="scherm">
+      <div>
+        <h1></h1>
+        <label>
+          Je bijnaam
+          <input id="naam" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" />
+        </label>
+        <p></p>
+        <button id="speelknop" class="groot" type="button">Spelen</button>
+      </div>
+      <div class="besten">
+        <table hidden>
+          <thead>
+            <tr>
+              <th></th>
+              <th>De besten</th>
+              <th>Levels</th>
+              <th>Eikels</th>
+              <th>Tijd</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p id="leeg">Nog niemand op de lijst. Jij eerst?</p>
+      </div>
+    </div>
+    <div id="draai" class="scherm">
+      <div id="telefoon"></div>
+      <p>Draai je telefoon</p>
+    </div>
+    <div id="fout" class="scherm" role="alert">
+      <p>Laden mislukt. Heb je internet?</p>
+      <!-- Als app op het beginscherm is er geen knop van de browser om te vernieuwen. -->
+      <button class="groot" type="button" onclick="location.reload()">Opnieuw laden</button>
+    </div>
+  </body>
+</html>
