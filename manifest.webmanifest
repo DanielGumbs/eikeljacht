@@ -1,8 +1,8 @@
 {
-  "name": "Eikeljacht",
-  "short_name": "Eikeljacht",
-  "description": "Spring met de eekhoorn door het bos en verzamel eikels.",
-  "lang": "nl",
+  "name": "Acorn Hunt",
+  "short_name": "Acorn Hunt",
+  "description": "Jump through the forest with the squirrel and collect acorns.",
+  "lang": "en",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
