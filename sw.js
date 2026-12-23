@@ -1,5 +1,5 @@
-// Offline spelen. De pagina registreert dit als sw.js?v=<bouw>&f=<bestand>&f=..., dus elke
-// nieuwe versie van het spel krijgt een nieuwe worker met een eigen, verse voorraad.
+// Offline spelen. De pagina registreert dit als sw.js?v=<bouw>&f=<bestand>&f=...&g=<geluid>&g=..., dus elke
+// nieuwe versie van het spel krijgt een nieuwe worker met een eigen, verse voorraad. Geluid (g) hoeft er niet meteen te zijn.
 const vraag = new URL(self.location.href).searchParams
 const BOUW = vraag.get('v')
 const NAAM = 'eikeljacht-' + BOUW
@@ -25,6 +25,32 @@ async function installeer() {
     ...vraag.getAll('f').map(async (pad) => voorraad.put(pad, await haalVers(pad + '?v=' + BOUW))),
   ])
   await self.skipWaiting()
+}
+
+/** Geluid dat nu binnenkomt: het spel en de voorraad vragen soms tegelijk hetzelfde bestand. */
+const onderweg = new Map()
+
+/** Uit de voorraad, en anders van het net en dan bewaren. */
+async function haalGeluid(pad) {
+  const voorraad = await caches.open(NAAM)
+  const hit = await voorraad.match(pad)
+  if (hit) return hit
+  if (!onderweg.has(pad)) {
+    const bezig = haalVers(pad + '?v=' + BOUW).then(async (antwoord) => {
+      // Is de opslag vol, dan klinkt het nu toch.
+      await voorraad.put(pad, antwoord.clone()).catch(() => {})
+      return antwoord
+    })
+    onderweg.set(pad, bezig)
+    const klaar = () => onderweg.delete(pad)
+    bezig.then(klaar, klaar)
+  }
+  return (await onderweg.get(pad)).clone()
+}
+
+/** Eén voor één, zodat het spel zelf voorgaat. Wat mislukt komt bij de volgende keer openen. */
+async function haalAlleGeluid() {
+  for (const pad of vraag.getAll('g')) await haalGeluid(pad).catch(() => {})
 }
 
 async function ruimOp() {
@@ -66,8 +92,16 @@ async function beantwoord(verzoek) {
 }
 
 self.addEventListener('install', (e) => e.waitUntil(installeer()))
-self.addEventListener('activate', (e) => e.waitUntil(ruimOp()))
+// Het geluid niet in waitUntil: zolang dat loopt wachten alle verzoeken van het spel.
+self.addEventListener('activate', (e) => e.waitUntil(ruimOp().then(() => void haalAlleGeluid())))
 self.addEventListener('fetch', (e) => {
   const { method, url } = e.request
-  if (method === 'GET' && url.startsWith(self.registration.scope)) e.respondWith(beantwoord(e.request))
+  if (method !== 'GET' || !url.startsWith(self.registration.scope)) return
+  const { searchParams, href } = new URL(url)
+  const pad = href.slice(self.registration.scope.length).split('?')[0]
+  if (searchParams.get('v') === BOUW && vraag.getAll('g').includes(pad)) return e.respondWith(haalGeluid(pad))
+  const antwoord = beantwoord(e.request)
+  e.respondWith(antwoord)
+  // Aanvullen wat er nog niet is, pas als de pagina er is. In de voorraad kijken kost bijna niets.
+  if (e.request.mode === 'navigate') e.waitUntil(antwoord.then(haalAlleGeluid, () => {}))
 })
